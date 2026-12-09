@@ -5,7 +5,7 @@
 When Windows HDR is on, Chromium-based browsers can make SDR shadows look too
 bright. This small Windows tray app corrects that behavior to **gamma 2.2** in
 the normally installed 64-bit versions of **Google Chrome, Microsoft Edge,
-Brave and Vivaldi**.
+Brave (including Brave Origin) and Vivaldi**.
 
 > **[Download Browser Gamma Fix](https://github.com/mrsaliericz/browser-gamma-fix/releases/latest)**
 
@@ -17,7 +17,7 @@ optionally [buy me a coffee ☕](https://buymeacoffee.com/mrsaliericze).
 - Fixes the appearance of ordinary SDR/sRGB web pages when Windows HDR is on.
 - Keeps **Display-P3 / wide-gamut content** wide gamut.
 - Keeps **native HDR video**, PQ, HLG, HDR black levels and highlights unchanged.
-- Does not modify Chrome, Edge, Brave or Vivaldi files on disk.
+- Does not modify Chrome, Edge, Brave, Brave Origin or Vivaldi files on disk.
 - Works alongside [`dwm_eotf_rs`](https://github.com/SERGEYDJUM/dwm_eotf_rs).
   Using both is recommended: Browser Gamma Fix handles the browser, while
   `dwm_eotf_rs` can continue correcting other Windows applications.
@@ -30,7 +30,7 @@ optionally [buy me a coffee ☕](https://buymeacoffee.com/mrsaliericze).
 3. Keep the complete `Gamma22Tray` folder together — the EXE needs its
    `_internal` folder.
 4. Run `Gamma22Tray.exe` normally; do **not** run it as administrator.
-5. Keep using Chrome, Edge, Brave or Vivaldi as usual.
+5. Keep using Chrome, Edge, Brave, Brave Origin or Vivaldi as usual.
 
 The program appears in the Windows notification area. Its menu opens with a
 left-click, double-left-click or right-click.

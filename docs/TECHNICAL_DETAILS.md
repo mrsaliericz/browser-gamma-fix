@@ -28,14 +28,14 @@ changes. Renderer and utility processes retain upstream behavior. Attach retries
 are bounded, and a failed debugger detach is retried before the process is ever
 considered for another attach attempt.
 
-The app monitors Chrome, Edge, Brave and Vivaldi DLL generations. A recognized
+The app monitors Chrome, Edge, Brave, Brave Origin and Vivaldi DLL generations. A recognized
 update pauses new writes, waits for the update to settle, restarts the tray
 process and attaches to the new generation. Unsupported layouts remain safely
 unmodified and are reported through the tray state and diagnostic log.
 
 ## Compatibility
 
-Chrome, Brave and Vivaldi use the Chrome layout analyzer. Edge also has a
+Chrome, Brave, Brave Origin and Vivaldi use the Chrome layout analyzer. Edge also has a
 bounded Capstone-based analyzer that follows the verified output helper, usage
 table values, loop limits and control flow instead of relying on one fragile
 byte pattern.

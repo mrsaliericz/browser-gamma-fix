@@ -51,6 +51,19 @@ class RuntimeUpdateTests(unittest.TestCase):
         self.assertTrue(all(p.name == "vivaldi.exe" for p in locations))
         self.assertIn(Path(r"C:\Users\Test\AppData\Local\Vivaldi\Application\vivaldi.exe"), locations)
 
+    def test_brave_origin_standard_locations(self):
+        with mock.patch.dict(tray.os.environ, {"LOCALAPPDATA": r"C:\Users\Test\AppData\Local"}):
+            locations = dict(tray.supported_browser_locations())["Brave Origin"]
+            brave = dict(tray.supported_browser_locations())["Brave"]
+        self.assertEqual(len(locations), 3)
+        self.assertTrue(all(p.name == "brave.exe" for p in locations))
+        self.assertTrue(all("Brave-Origin" in str(p) for p in locations))
+        self.assertIn(
+            Path(r"C:\Users\Test\AppData\Local\BraveSoftware\Brave-Origin\Application\brave.exe"),
+            locations,
+        )
+        self.assertFalse(set(locations) & set(brave), "Brave and Brave Origin are separate targets")
+
     def test_vivaldi_version_discovery_and_generation_validation(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -223,7 +236,7 @@ class RuntimeUpdateTests(unittest.TestCase):
 class TrayInterfaceTests(unittest.TestCase):
     def test_about_metadata_is_present(self):
         self.assertEqual(tray.APP_NAME, "Browser Gamma Fix")
-        self.assertEqual(tray.APP_VERSION, "0.9.1")
+        self.assertEqual(tray.APP_VERSION, "0.9.2")
         self.assertEqual(tray.APP_AUTHOR, "Jaroslav Safar")
         self.assertEqual(tray.APP_EMAIL, "hello@jaroslavsafar.com")
 

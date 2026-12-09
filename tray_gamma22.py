@@ -66,7 +66,7 @@ RESTART_WAIT_ARGUMENT = "--gamma22-restart-after-pid"
 RESTART_PARENT_TIMEOUT_MS = 60_000
 MAX_ATTACH_ATTEMPTS = 3
 APP_NAME = "Browser Gamma Fix"
-APP_VERSION = "0.9.1"
+APP_VERSION = "0.9.2"
 APP_AUTHOR = "Jaroslav Safar"
 APP_EMAIL = "hello@jaroslavsafar.com"
 APP_URL = "https://github.com/mrsaliericz/browser-gamma-fix"
@@ -1072,6 +1072,15 @@ def supported_browser_locations():
                 Path(r"C:\Program Files (x86)\BraveSoftware\Brave-Browser\Application\brave.exe"),
                 Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
                 / "BraveSoftware" / "Brave-Browser" / "Application" / "brave.exe",
+            ),
+        ),
+        (
+            "Brave Origin",
+            (
+                Path(r"C:\Program Files\BraveSoftware\Brave-Origin\Application\brave.exe"),
+                Path(r"C:\Program Files (x86)\BraveSoftware\Brave-Origin\Application\brave.exe"),
+                Path(os.environ.get("LOCALAPPDATA", str(Path.home() / "AppData" / "Local")))
+                / "BraveSoftware" / "Brave-Origin" / "Application" / "brave.exe",
             ),
         ),
         (
