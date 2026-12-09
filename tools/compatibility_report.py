@@ -37,12 +37,14 @@ CHANNEL_DIRECTORIES = [
     ("Edge Beta", r"Microsoft\Edge Beta\Application", "msedge.dll"),
     ("Edge Dev", r"Microsoft\Edge Dev\Application", "msedge.dll"),
     ("Brave", r"BraveSoftware\Brave-Browser\Application", "chrome.dll"),
+    ("Brave Origin", r"BraveSoftware\Brave-Origin\Application", "chrome.dll"),
     ("Vivaldi", r"Vivaldi\Application", "vivaldi.dll"),
 ]
 PER_USER = [
     ("Chrome Canary", LOCAL / r"Google\Chrome SxS\Application", "chrome.dll"),
     ("Edge Canary", LOCAL / r"Microsoft\Edge SxS\Application", "msedge.dll"),
     ("Brave (user)", LOCAL / r"BraveSoftware\Brave-Browser\Application", "chrome.dll"),
+    ("Brave Origin (user)", LOCAL / r"BraveSoftware\Brave-Origin\Application", "chrome.dll"),
     ("Chrome (user)", LOCAL / r"Google\Chrome\Application", "chrome.dll"),
 ]
 

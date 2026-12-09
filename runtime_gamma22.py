@@ -407,20 +407,18 @@ def running_processes_for_executable(executable: Path) -> list[int]:
 
 
 def _brave_exe_candidates() -> tuple[Path, ...]:
-    """Return known Brave executable locations, including per-user installs."""
-    candidates = [
-        Path(r"C:\Program Files\BraveSoftware\Brave-Browser\Application\brave.exe"),
-        Path(r"C:\Program Files (x86)\BraveSoftware\Brave-Browser\Application\brave.exe"),
-    ]
+    """Return known Brave and Brave Origin executables, including per-user installs."""
+    candidates = []
     local_app_data = os.environ.get("LOCALAPPDATA")
-    if local_app_data:
-        candidates.append(
-            Path(local_app_data)
-            / "BraveSoftware"
-            / "Brave-Browser"
-            / "Application"
-            / "brave.exe"
-        )
+    for product in ("Brave-Browser", "Brave-Origin"):
+        candidates.extend((
+            Path(r"C:\Program Files\BraveSoftware") / product / "Application" / "brave.exe",
+            Path(r"C:\Program Files (x86)\BraveSoftware") / product / "Application" / "brave.exe",
+        ))
+        if local_app_data:
+            candidates.append(
+                Path(local_app_data) / "BraveSoftware" / product / "Application" / "brave.exe"
+            )
     return tuple(candidates)
 
 
